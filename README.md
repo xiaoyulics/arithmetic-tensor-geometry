@@ -32,24 +32,16 @@ Count only products of a linear form in $a,b$ with a linear form in $c,d$. Linea
 
 Write $u=ac-bd$ and $v=ad+bc$. Setting $(a,b)=(1,0)$ gives the identity map on $(c,d)$, so one product could never suffice. Its output would lie on a single line.
 
-**Modulo 5.** Since $2^2=-1$, we can compute
+**Modulo 5.** Since $2^2=-1$, two products give us two linear combinations of the answer.
 
-$$
-\begin{aligned}
-(a+2b)(c+2d)&=u+2v,\\
-(a-2b)(c-2d)&=u-2v.
-\end{aligned}
-$$
+- $(a+2b)(c+2d)=u+2v$
+- $(a-2b)(c-2d)=u-2v$
 
 The sum is $2u$ and the difference is $4v$. Both 2 and 4 are invertible, so we recover both coordinates.
 
-**Modulo 3.** Suppose two products suffice. Choose a nonzero pair $(a,b)$ that makes the first product vanish for every $(c,d)$. The remaining product has image of dimension at most one as $(c,d)$ varies. Yet the map we need has matrix
+**Modulo 3.** Suppose two products suffice. Choose a nonzero pair $(a,b)$ that makes the first product vanish for every $(c,d)$. The remaining product has image of dimension at most one as $(c,d)$ varies.
 
-$$
-\begin{pmatrix}a&-b\\ b&a\end{pmatrix}
-$$
-
-with determinant $a^2+b^2$. The only squares modulo 3 are 0 and 1, so this determinant is nonzero. That rules out two products.
+Now look at the map we need. It sends the two standard basis vectors to $(a,b)$ and $(-b,a)$. Their determinant is $a^2+b^2$. The only squares modulo 3 are 0 and 1, so this determinant is nonzero. That rules out two products.
 
 For three, take $r=ac$, $s=bd$ and $t=(a+b)(c+d)$. Then $u=r-s$ and $v=t-r-s$.
 
@@ -85,13 +77,14 @@ These are the page numbers printed in the [book](./book/arithmetic-tensor-geomet
 <details>
 <summary><strong>Why is there a hyperboloid beside the title?</strong></summary>
 
-Two families of straight lines form the grid on the surface $x^2+y^2-z^2=1$. At each point of space, form the real matrix
+Two families of straight lines form the grid on the surface $x^2+y^2-z^2=1$. At each point in space, build a real matrix $M$ from two rows.
 
-$$
-M(x,y,z)=\frac12\begin{pmatrix}1+x&y+z\\ y-z&1-x\end{pmatrix}.
-$$
+- First row $\tfrac12(1+x,\ y+z)$
+- Second row $\tfrac12(y-z,\ 1-x)$
 
-The trace is always 1. The determinant vanishes precisely on the hyperboloid, so its points represent rank-one matrices. The two white dots at $(\pm1,0,0)$ give the two coordinate projections. Which matrix lies at their midpoint? Why does its rank jump to two?
+The trace is always 1. A short calculation gives $4\det M=1-x^2-y^2+z^2$. The hyperboloid is exactly where $M$ has rank one.
+
+The white dots at $(\pm1,0,0)$ give the two coordinate projections. Which matrix lies at their midpoint? Why does its rank jump to two?
 
 </details>
 
