@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080f17">
+<title>Four Numbers · A First Course in Arithmetic Tensor Geometry</title>
+<meta name="description" content="How much mathematics can you fit into four numbers? A 38-second film about information, entanglement and primes.">
+<meta property="og:title" content="Four Numbers">
+<meta property="og:description" content="A short film for A First Course in Arithmetic Tensor Geometry.">
+<meta property="og:image" content="https://xiaoyulics.github.io/arithmetic-tensor-geometry/Four-Numbers-Poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:dark;--gold:#ffda8f;--paper:#fbf7ea;--line:#34414b;--muted:#b6c7d4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#132a3e 0,#080f17 68%);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--paper)}
+main{width:min(94vw,1440px,max(550px,calc((100svh - 168px)*1.77778)));padding:16px 0}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:.24em}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+header,footer,.credits,.links{display:flex;align-items:center;gap:20px}
+header,footer{justify-content:space-between}
+header{padding:0 0 17px}
+.book{font:italic clamp(18px,1.8vw,25px)/1.18 Georgia,serif}
+.read{color:var(--gold);white-space:nowrap;font-weight:550}
+.frame{position:relative;background:#050b12;box-shadow:0 12px 58px #03091191}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;object-fit:contain}
+video::cue{font-family:system-ui,sans-serif;font-size:90%;color:white;background:#02070dd9}
+footer{padding:17px 0 0}
+h1{font:normal clamp(25px,2.5vw,39px)/1.14 Georgia,serif;margin:0}
+.meta,.links{font-size:14px;color:var(--muted)}
+.meta{letter-spacing:.04em;white-space:nowrap}
+.links{gap:18px}
+button{background:var(--gold);border:0;border-radius:32px;font:600 14px/1 system-ui,sans-serif;color:#081729;padding:12px 18px;cursor:pointer}
+[hidden]{display:none!important}
+#sound{position:absolute;z-index:2;top:3.3%;right:2.1%;box-shadow:0 0 0 1px #101c29,0 2px 8px #0006}
+#sound:hover{background:#fff0ca}
+@media(max-width:740px){
+ main{width:100%;padding-top:0}
+ header,footer{margin:0 5vw}
+ .book{max-width:65%}
+ .read{font-size:14px}
+ footer{display:grid;gap:14px}
+ .credits{gap:15px}
+ .links{border-top:1px solid var(--line);padding-top:12px}
+ #sound{font-size:12px;padding:9px 13px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ main{width:min(100vw,177.7778svh);padding:0}header,footer{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <a class="book" href="https://github.com/xiaoyulics/arithmetic-tensor-geometry#readme">A First Course in Arithmetic Tensor Geometry</a>
+ <a class="read" href="https://github.com/xiaoyulics/arithmetic-tensor-geometry/blob/main/book/arithmetic-tensor-geometry.pdf?raw=true">Read the book ↗</a>
+</header>
+<div class="frame">
+ <video id="film" width="1920" height="1080" controls playsinline preload="auto" autoplay poster="Four-Numbers-Poster.jpg" aria-label="Four Numbers, narrated in English">
+  <source src="Four-Numbers.mp4" type="video/mp4">
+  <track kind="captions" label="English" srclang="en" src="Four-Numbers.en.vtt">
+  <a href="Four-Numbers.mp4">Watch the MP4</a>
+ </video>
+ <button type="button" id="sound" hidden>Sound on</button>
+</div>
+<footer>
+ <div class="credits"><h1>Four Numbers</h1><span class="meta">00:38 &ensp;·&ensp; English</span></div>
+ <nav class="links" aria-label="Resources"><a download href="Four-Numbers.mp4">Download MP4</a><a href="https://github.com/xiaoyulics/arithmetic-tensor-geometry">GitHub ↗</a></nav>
+</footer>
+</main>
+<script>
+const film = document.getElementById('film')
+const sound = document.getElementById('sound')
+const captions = film.textTracks[0]
+let autoCaptions = false
+function syncSound() {
+  sound.hidden = !film.muted || film.ended
+  if (!film.muted && autoCaptions && captions) {
+    captions.mode = 'disabled'
+    autoCaptions = false
+  }
+}
+film.addEventListener('volumechange', syncSound)
+film.addEventListener('playing', syncSound)
+film.addEventListener('ended', syncSound)
+sound.addEventListener('click', () => {
+  film.muted = false
+  if (film.paused) film.play().catch(() => {})
+  syncSound()
+})
+async function begin() {
+  try {
+    await film.play()
+  } catch (error) {
+    if (error.name !== 'NotAllowedError') return
+    film.muted = true
+    if (captions && captions.mode !== 'showing') {
+      captions.mode = 'showing'
+      autoCaptions = true
+    }
+    try { await film.play() }
+    catch { film.muted = false }
+    syncSound()
+  }
+}
+begin()
+</script>
+</body>
+</html>
