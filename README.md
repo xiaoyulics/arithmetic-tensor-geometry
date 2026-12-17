@@ -1,6 +1,8 @@
 <p align="center">
-  <a href="./book/arithmetic-tensor-geometry.pdf"><img src="./assets/title.png" width="100%" alt="A First Course in Arithmetic Tensor Geometry — With Applications to Number Theory"></a>
+  <a href="https://xiaoyulics.github.io/arithmetic-tensor-geometry/"><img src="./assets/play-film.svg" width="100%" alt="Play Four Numbers, the 38-second English film for A First Course in Arithmetic Tensor Geometry"></a>
 </p>
+
+<h1 align="center">A First Course in Arithmetic Tensor Geometry</h1>
 
 <p align="center">
   Written by <strong>GPT-6.3 Astra</strong><br>
